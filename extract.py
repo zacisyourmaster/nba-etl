@@ -1,12 +1,15 @@
 import time
-from datetime import datetime
 from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 
 
 def fetch_html(year: int, out_path: str) -> str:
     """Extract raw HTML from Basketball Reference and save it locally."""
     url = f"https://www.basketball-reference.com/leagues/NBA_{year}_per_game.html"
-    driver = webdriver.Chrome()
+    options=Options()
+    options.add_argument("--headless=new")  # newer headless mode
+    options.add_argument("--ignore-certificate-errors")
+    driver = webdriver.Chrome(options=options)
     driver.get(url)
     driver.execute_script("window.scrollTo(1,10000)")
     time.sleep(2)

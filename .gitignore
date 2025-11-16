@@ -3,3 +3,8 @@
 __pycache__
 .vscode
 not_in_use
+*.csv
+columns
+raw_html/
+load_old_data/
+player/

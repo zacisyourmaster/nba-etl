@@ -1,4 +1,6 @@
-from sqlalchemy import Column, Integer, Float, String
+from sqlalchemy import Column, Integer, Float, String, Date
+from sqlalchemy.sql.sqltypes import TIMESTAMP
+from sqlalchemy.sql.expression import text
 from sqlalchemy.orm import DeclarativeBase
 
 
@@ -40,3 +42,26 @@ class PlayerStats(Base):
     personal_fouls = Column(Float)
     points = Column(Float)
     year = Column(Integer)
+    scrape_date = Column(Date)
+    created_at = Column(
+        TIMESTAMP(timezone=True), nullable=False, server_default=text("now()")
+    )
+    # --- NEW ADVANCED METRICS ---
+    points_per_36 = Column(Float)
+    assists_per_36 = Column(Float)
+    rebounds_per_36 = Column(Float)
+    steals_per_36 = Column(Float)
+    blocks_per_36 = Column(Float)
+    turnovers_per_36 = Column(Float)
+
+    ts_pct = Column(Float)
+    ftr = Column(Float)
+    three_pta_rate = Column(Float)
+
+    reb_rate = Column(Float)
+    ast_rate = Column(Float)
+    stl_rate = Column(Float)
+    blk_rate = Column(Float)
+
+    ast_to_ratio = Column(Float)
+    usage_simple = Column(Float)
