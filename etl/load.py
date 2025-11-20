@@ -4,7 +4,7 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 from sqlalchemy import create_engine
 import time
-from models import Base
+from etl.models import Base
 
 
 def load_to_postgres(df: pd.DataFrame, db_url: str, table_name="per_game_stats"):

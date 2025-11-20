@@ -1,0 +1,7 @@
+requests
+sqlalchemy
+selemium
+psycopg2-binary
+beautifulsoup4
+python-dotenv
+pandas
